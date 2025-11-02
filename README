@@ -1,0 +1,16 @@
+sudo apt install -y qemu-kvm libvirt-clients libvirt-daemon-system virtinst bridge-utils
+sudo brctl addbr br0
+sudo ifconfig br0 10.0.0.1
+sudo virsh create lsi.xml
+ssh vladimir@10.0.0.2 # pass ietf119
+
+#vladimir@fpga-dev
+sudo mount /dev/vdb1 /tools2
+sudo hwclock --date=2020-03-01 --set
+sudo hwclock --hctosys
+source /tools2/Xilinx/Vivado/2019.2/settings64.sh 
+source /tools2/petalinux-v2019.2/settings.sh
+git clone https://github.com/lightside-instruments/network-interconnect-tester-cores.git
+cd network-interconnect-tester-cores
+nohup time ./build.sh &
+tail -f nohup.out
